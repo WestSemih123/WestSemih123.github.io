@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -24,6 +24,13 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <script>
+    // Apply saved theme immediately before paint to prevent flash
+    (function () {
+      const saved = localStorage.getItem('portfolio_theme');
+      const theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+
     tailwind.config = {
       theme: {
         extend: {
@@ -53,6 +60,10 @@
       color-scheme: dark;
     }
 
+    html[data-theme="light"] {
+      color-scheme: light;
+    }
+
     body {
       background-color: #05080c;
       color: #e2e8f0;
@@ -62,12 +73,13 @@
         linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .glass-card {
       background: linear-gradient(180deg, rgba(14, 23, 33, 0.85) 0%, rgba(10, 16, 23, 0.92) 100%);
       border: 1px solid rgba(148, 163, 184, 0.12);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
     }
 
     .glass-card:hover {
@@ -82,7 +94,7 @@
         radial-gradient(circle at 0% 100%, rgba(16, 185, 129, 0.14), transparent 50%),
         linear-gradient(180deg, rgba(16, 24, 39, 0.94) 0%, rgba(9, 14, 22, 0.98) 100%);
       border: 1px solid rgba(99, 102, 241, 0.42);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease, background 0.25s ease;
     }
 
     .flagship-card:hover {
@@ -98,10 +110,126 @@
       background-clip: text;
     }
 
+    /* ============================================================
+       LIGHT THEME — Crisp Engineering Blueprint Aesthetic
+       ============================================================ */
+    html[data-theme="light"] body {
+      background-color: #f4f7fb;
+      color: #0f172a;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(16, 185, 129, 0.12), transparent 65%),
+        radial-gradient(ellipse 60% 40% at 90% 18%, rgba(99, 102, 241, 0.09), transparent 60%),
+        linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+    }
+
+    html[data-theme="light"] .site-header {
+      background-color: rgba(248, 250, 252, 0.85) !important;
+      border-color: rgba(15, 23, 42, 0.1) !important;
+    }
+
+    html[data-theme="light"] .site-mobile-menu {
+      background-color: rgba(248, 250, 252, 0.98) !important;
+      border-color: rgba(15, 23, 42, 0.1) !important;
+    }
+
+    html[data-theme="light"] .gradient-name {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 52%, #059669 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    html[data-theme="light"] .glass-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.94) 100%);
+      border-color: rgba(15, 23, 42, 0.1);
+      box-shadow: 0 4px 20px -8px rgba(15, 23, 42, 0.08);
+    }
+
+    html[data-theme="light"] .glass-card:hover {
+      border-color: rgba(5, 150, 105, 0.5);
+      box-shadow: 0 18px 36px -14px rgba(5, 150, 105, 0.18);
+    }
+
+    html[data-theme="light"] .flagship-card {
+      background:
+        radial-gradient(circle at 100% 0%, rgba(99, 102, 241, 0.14), transparent 55%),
+        radial-gradient(circle at 0% 100%, rgba(16, 185, 129, 0.10), transparent 50%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(245, 247, 255, 0.98) 100%);
+      border-color: rgba(99, 102, 241, 0.35);
+      box-shadow: 0 10px 30px -12px rgba(79, 70, 229, 0.14);
+    }
+
+    html[data-theme="light"] .contact-banner {
+      background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 60%, #ecfdf5 100%) !important;
+      border-color: rgba(15, 23, 42, 0.1) !important;
+    }
+
+    /* High-contrast light typography & surfaces (excluding .terminal-shell) */
+    html[data-theme="light"] :not(.terminal-shell):not(.terminal-shell *).text-white {
+      color: #0f172a !important;
+    }
+    html[data-theme="light"] :not(.terminal-shell):not(.terminal-shell *).text-slate-200 {
+      color: #1e293b !important;
+    }
+    html[data-theme="light"] :not(.terminal-shell):not(.terminal-shell *).text-slate-300 {
+      color: #334155 !important;
+    }
+    html[data-theme="light"] :not(.terminal-shell):not(.terminal-shell *).text-slate-400 {
+      color: #475569 !important;
+    }
+    html[data-theme="light"] :not(.terminal-shell):not(.terminal-shell *).text-slate-500 {
+      color: #64748b !important;
+    }
+    html[data-theme="light"] :not(.terminal-shell):not(.terminal-shell *).text-emerald-300,
+    html[data-theme="light"] :not(.terminal-shell):not(.terminal-shell *).text-emerald-400 {
+      color: #047857 !important;
+    }
+    html[data-theme="light"] :not(.terminal-shell):not(.terminal-shell *).text-indigo-200,
+    html[data-theme="light"] :not(.terminal-shell):not(.terminal-shell *).text-indigo-300 {
+      color: #4338ca !important;
+    }
+    html[data-theme="light"] :not(.terminal-shell):not(.terminal-shell *).text-cyan-300,
+    html[data-theme="light"] :not(.terminal-shell):not(.terminal-shell *).text-cyan-400 {
+      color: #0e7490 !important;
+    }
+    html[data-theme="light"] :not(.terminal-shell):not(.terminal-shell *).text-amber-300,
+    html[data-theme="light"] :not(.terminal-shell):not(.terminal-shell *).text-amber-400 {
+      color: #b45309 !important;
+    }
+    html[data-theme="light"] :not(.terminal-shell):not(.terminal-shell *).text-rose-300 {
+      color: #be123c !important;
+    }
+    html[data-theme="light"] :not(.terminal-shell):not(.terminal-shell *).border-slate-800,
+    html[data-theme="light"] :not(.terminal-shell):not(.terminal-shell *).border-slate-800\/80,
+    html[data-theme="light"] :not(.terminal-shell):not(.terminal-shell *).border-slate-700,
+    html[data-theme="light"] :not(.terminal-shell):not(.terminal-shell *).border-slate-700\/80,
+    html[data-theme="light"] :not(.terminal-shell):not(.terminal-shell *).border-slate-700\/60 {
+      border-color: rgba(15, 23, 42, 0.12) !important;
+    }
+    html[data-theme="light"] :not(.terminal-shell):not(.terminal-shell *).bg-pcb-850,
+    html[data-theme="light"] :not(.terminal-shell):not(.terminal-shell *).bg-pcb-800,
+    html[data-theme="light"] :not(.terminal-shell):not(.terminal-shell *).bg-pcb-900,
+    html[data-theme="light"] :not(.terminal-shell):not(.terminal-shell *).bg-slate-900\/90,
+    html[data-theme="light"] :not(.terminal-shell):not(.terminal-shell *).bg-slate-900\/80,
+    html[data-theme="light"] :not(.terminal-shell):not(.terminal-shell *).bg-slate-900 {
+      background-color: #eef2f7 !important;
+    }
+    html[data-theme="light"] .light-solid-white {
+      color: #ffffff !important;
+    }
+    html[data-theme="light"] .gh-icon-svg {
+      fill: #0f172a !important;
+    }
+    html[data-theme="light"] .terminal-shell {
+      box-shadow: 0 22px 45px -18px rgba(15, 23, 42, 0.35);
+      border-color: rgba(15, 23, 42, 0.2) !important;
+    }
+
     .reveal {
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(14px);
+      transition: opacity 0.38s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .reveal.visible {
@@ -131,50 +259,63 @@
 <body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
 
   <!-- Sticky Glassmorphic Navbar -->
-  <header class="fixed top-0 inset-x-0 z-50 backdrop-blur-xl bg-pcb-950/75 border-b border-slate-800/80">
-    <div class="max-w-6xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-4">
+  <header class="site-header fixed top-0 inset-x-0 z-50 backdrop-blur-xl bg-pcb-950/75 border-b border-slate-800/80 transition-colors">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="#" class="font-mono font-bold text-lg tracking-tight flex items-center gap-2 text-white shrink-0">
         <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-sm">SK</span>
         <span class="hidden sm:inline font-display font-bold tracking-tight">Semih Kepenekli</span>
-        <span class="text-[11px] font-mono font-normal text-slate-400 hidden lg:inline-block border-l border-slate-700 pl-2">EEE @ IUE</span>
+        <span class="text-[11px] font-mono font-normal text-slate-400 hidden xl:inline-block border-l border-slate-700 pl-2">EEE @ IUE</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-300">
         <a href="#about" class="hover:text-emerald-400 transition-colors" data-i18n="navAbout">About</a>
         <a href="#projects" class="hover:text-emerald-400 transition-colors" data-i18n="navProjects">Projects</a>
+        <a href="#github" class="hover:text-emerald-400 transition-colors" data-i18n="navGithub">GitHub</a>
         <a href="#skills" class="hover:text-emerald-400 transition-colors" data-i18n="navSkills">Skills</a>
         <a href="#certifications" class="hover:text-emerald-400 transition-colors" data-i18n="navCerts">Licenses</a>
         <a href="#education" class="hover:text-emerald-400 transition-colors" data-i18n="navEdu">Education</a>
       </nav>
 
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <a
           href="https://westsemih123.github.io/omninote/"
           target="_blank"
           rel="noopener noreferrer"
-          class="hidden sm:inline-flex items-center gap-1.5 font-mono text-xs px-3 py-1.5 rounded-lg bg-indigo-500/15 text-indigo-300 border border-indigo-400/35 hover:bg-indigo-500/25 transition-all"
+          class="hidden sm:inline-flex items-center gap-1.5 font-mono text-xs px-2.5 py-1.5 rounded-lg bg-indigo-500/15 text-indigo-300 border border-indigo-400/35 hover:bg-indigo-500/25 transition-all"
         >
           <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
           OmniNote ↗
         </a>
         <a
           href="./tools/"
-          class="hidden lg:inline-flex items-center gap-1 font-mono text-xs px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20 transition-all"
+          class="hidden xl:inline-flex items-center gap-1 font-mono text-xs px-2.5 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20 transition-all"
         >
           Swiss Knife ↗
         </a>
+
+        <!-- Segmented EN / TR / DE Language Switcher -->
+        <div class="inline-flex items-center rounded-lg bg-slate-900/90 border border-slate-700 p-0.5 font-mono text-[11px]" role="group" aria-label="Language">
+          <button type="button" data-lang="en" class="lang-btn px-2 py-1 rounded-md font-semibold transition-all cursor-pointer bg-emerald-500 text-slate-950">EN</button>
+          <button type="button" data-lang="tr" class="lang-btn px-2 py-1 rounded-md font-medium text-slate-400 hover:text-white transition-all cursor-pointer">TR</button>
+          <button type="button" data-lang="de" class="lang-btn px-2 py-1 rounded-md font-medium text-slate-400 hover:text-white transition-all cursor-pointer">DE</button>
+        </div>
+
+        <!-- Light / Dark Theme Toggle -->
         <button
-          id="lang-toggle"
+          id="theme-toggle"
           type="button"
-          class="font-mono text-xs px-2.5 py-1.5 rounded-lg bg-slate-900/90 text-slate-300 border border-slate-700 hover:border-emerald-400/50 hover:text-white transition-all cursor-pointer"
-          title="Switch Language (EN / TR)"
+          class="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900/90 text-slate-300 border border-slate-700 hover:border-emerald-400/50 hover:text-emerald-400 transition-all cursor-pointer"
+          title="Toggle Light / Dark Theme"
+          aria-label="Toggle Light / Dark Theme"
         >
-          TR
+          <i id="theme-icon-sun" data-lucide="sun" class="w-4 h-4"></i>
+          <i id="theme-icon-moon" data-lucide="moon" class="w-4 h-4 hidden"></i>
         </button>
+
         <button
           id="mobile-menu-btn"
           type="button"
-          class="md:hidden flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 border border-slate-800 text-slate-300"
+          class="lg:hidden flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 border border-slate-800 text-slate-300"
           aria-label="Toggle Menu"
         >
           <i data-lucide="menu" class="w-4 h-4"></i>
@@ -183,10 +324,11 @@
     </div>
 
     <!-- Mobile Nav Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-pcb-950/95 px-6 py-4 space-y-3 text-sm">
+    <div id="mobile-menu" class="site-mobile-menu hidden lg:hidden border-t border-slate-800 bg-pcb-950/95 px-6 py-4 space-y-3 text-sm">
       <div class="flex flex-col gap-2.5 text-slate-300">
         <a href="#about" class="mobile-nav-link hover:text-emerald-400" data-i18n="navAbout">About</a>
         <a href="#projects" class="mobile-nav-link hover:text-emerald-400" data-i18n="navProjects">Projects</a>
+        <a href="#github" class="mobile-nav-link hover:text-emerald-400" data-i18n="navGithub">GitHub</a>
         <a href="#skills" class="mobile-nav-link hover:text-emerald-400" data-i18n="navSkills">Skills</a>
         <a href="#certifications" class="mobile-nav-link hover:text-emerald-400" data-i18n="navCerts">Licenses</a>
         <a href="#education" class="mobile-nav-link hover:text-emerald-400" data-i18n="navEdu">Education</a>
@@ -225,7 +367,7 @@
         </p>
 
         <p class="text-slate-300 leading-relaxed text-base sm:text-lg max-w-2xl" data-i18n="heroBio">
-          Electrical and Electronics Engineering student at <span class="text-white font-medium">Izmir University of Economics</span> passionate about bridging <span class="text-white font-medium">embedded systems</span>, <span class="text-white font-medium">microcontroller architectures</span>, and <span class="text-white font-medium">modern software engineering</span>. Building practical firmware, RF/UAV systems, and local-first engineering web apps using <span class="font-mono text-emerald-300">C</span>, <span class="font-mono text-emerald-300">Python</span>, <span class="font-mono text-cyan-300">TypeScript</span>, and <span class="font-mono text-amber-300">MATLAB</span>.
+          Electrical and Electronics Engineering student at <strong class="text-white font-semibold">Izmir University of Economics</strong> passionate about bridging <strong class="text-white font-semibold">embedded systems, microcontroller architectures</strong>, and <strong class="text-white font-semibold">modern software engineering</strong>. Building practical firmware, RF/UAV systems, and local-first engineering web apps using <span class="font-mono text-emerald-300">C</span>, <span class="font-mono text-emerald-300">Python</span>, <span class="font-mono text-cyan-300">TypeScript</span>, and <span class="font-mono text-amber-300">MATLAB</span>.
         </p>
 
         <div class="flex flex-wrap gap-3 pt-2">
@@ -251,7 +393,7 @@
             rel="noopener noreferrer"
             class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-pcb-850 hover:bg-slate-800 text-white border border-slate-700 font-medium text-sm transition-all"
           >
-            <svg class="w-4 h-4 fill-white" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            <svg class="gh-icon-svg w-4 h-4 fill-white" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
             GitHub
           </a>
           <a
@@ -266,9 +408,9 @@
         </div>
       </div>
 
-      <!-- Interactive Engineering Terminal -->
+      <!-- Interactive Engineering Terminal (always dark shell) -->
       <div class="lg:col-span-5">
-        <div class="rounded-2xl bg-pcb-900/95 border border-slate-800 shadow-2xl shadow-black/60 overflow-hidden font-mono text-xs">
+        <div class="terminal-shell rounded-2xl bg-pcb-900/95 border border-slate-800 shadow-2xl shadow-black/60 overflow-hidden font-mono text-xs">
           <!-- Window Bar -->
           <div class="bg-pcb-800/90 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between">
             <div class="flex items-center gap-2">
@@ -316,7 +458,7 @@
             <button type="button" data-cmd="help" class="term-chip px-2 py-0.5 rounded bg-slate-800/80 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300 border border-slate-700/70 text-[10px] cursor-pointer">help</button>
             <button type="button" data-cmd="omninote" class="term-chip px-2 py-0.5 rounded bg-indigo-500/15 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-400/30 text-[10px] cursor-pointer">omninote</button>
             <button type="button" data-cmd="tools" class="term-chip px-2 py-0.5 rounded bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/30 text-[10px] cursor-pointer">tools</button>
-            <button type="button" data-cmd="skills" class="term-chip px-2 py-0.5 rounded bg-slate-800/80 hover:bg-cyan-500/20 text-slate-300 hover:text-cyan-300 border border-slate-700/70 text-[10px] cursor-pointer">skills</button>
+            <button type="button" data-cmd="github" class="term-chip px-2 py-0.5 rounded bg-slate-800/80 hover:bg-cyan-500/20 text-slate-300 hover:text-cyan-300 border border-slate-700/70 text-[10px] cursor-pointer">github</button>
             <button type="button" data-cmd="neofetch" class="term-chip px-2 py-0.5 rounded bg-slate-800/80 hover:bg-amber-500/20 text-slate-300 hover:text-amber-300 border border-slate-700/70 text-[10px] cursor-pointer">neofetch</button>
             <button type="button" data-cmd="clear" class="term-chip px-2 py-0.5 rounded bg-slate-800/80 hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 border border-slate-700/70 text-[10px] cursor-pointer">clear</button>
           </div>
@@ -328,7 +470,7 @@
               id="terminal-input"
               type="text"
               autocomplete="off"
-              placeholder="type 'help', 'omninote', 'tools', 'neofetch'..."
+              placeholder="type 'help', 'omninote', 'github', 'neofetch'..."
               class="bg-transparent text-emerald-300 outline-none w-full placeholder:text-slate-600 text-xs font-mono"
             />
           </form>
@@ -340,8 +482,8 @@
     <section class="py-6 reveal">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div class="glass-card rounded-2xl p-4 sm:p-5">
-          <div class="font-mono text-xs text-slate-400 mb-1" data-i18n="statAppsLabel">Live Web Apps</div>
-          <div class="font-display text-2xl sm:text-3xl font-bold text-white">2<span class="text-emerald-400">+</span></div>
+          <div class="font-mono text-xs text-slate-400 mb-1" data-i18n="statReposLabel">Public GitHub Repos</div>
+          <div class="font-display text-2xl sm:text-3xl font-bold text-white"><span id="stat-gh-repos">4</span><span class="text-emerald-400">+</span></div>
           <div class="text-xs text-slate-400 mt-1">OmniNote &amp; Swiss Knife</div>
         </div>
         <div class="glass-card rounded-2xl p-4 sm:p-5">
@@ -352,7 +494,7 @@
         <div class="glass-card rounded-2xl p-4 sm:p-5">
           <div class="font-mono text-xs text-slate-400 mb-1" data-i18n="statDegreeLabel">Engineering Track</div>
           <div class="font-display text-2xl sm:text-3xl font-bold text-white">EEE</div>
-          <div class="text-xs text-slate-400 mt-1">Izmir Univ. of Economics</div>
+          <div class="text-xs text-slate-400 mt-1" data-i18n="statDegreeSub">Izmir Univ. of Economics</div>
         </div>
         <div class="glass-card rounded-2xl p-4 sm:p-5">
           <div class="font-mono text-xs text-slate-400 mb-1" data-i18n="statLangLabel">Languages</div>
@@ -366,7 +508,7 @@
     <section id="projects" class="py-14 border-t border-slate-800/80 reveal">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
-          <span class="font-mono text-xs text-emerald-400 uppercase tracking-wider">// Featured Work</span>
+          <span class="font-mono text-xs text-emerald-400 uppercase tracking-wider" data-i18n="projectsEyebrow">// Featured Work</span>
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1 flex items-center gap-3">
             <i data-lucide="folder-git-2" class="w-6 h-6 text-emerald-400"></i>
             <span data-i18n="projectsTitle">Projects &amp; Engineering Tools</span>
@@ -375,22 +517,22 @@
 
         <!-- Category Filter Pills -->
         <div class="flex items-center gap-1.5 font-mono text-xs">
-          <button type="button" data-filter="all" class="proj-filter px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 cursor-pointer">All</button>
-          <button type="button" data-filter="web" class="proj-filter px-3 py-1.5 rounded-lg bg-pcb-900 text-slate-400 border border-slate-800 hover:text-white cursor-pointer">Web Apps</button>
-          <button type="button" data-filter="embedded" class="proj-filter px-3 py-1.5 rounded-lg bg-pcb-900 text-slate-400 border border-slate-800 hover:text-white cursor-pointer">Embedded &amp; RF</button>
+          <button type="button" data-filter="all" data-i18n="filterAll" class="proj-filter px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 cursor-pointer">All</button>
+          <button type="button" data-filter="web" data-i18n="filterWeb" class="proj-filter px-3 py-1.5 rounded-lg bg-pcb-900 text-slate-400 border border-slate-800 hover:text-white cursor-pointer">Web Apps</button>
+          <button type="button" data-filter="embedded" data-i18n="filterEmbedded" class="proj-filter px-3 py-1.5 rounded-lg bg-pcb-900 text-slate-400 border border-slate-800 hover:text-white cursor-pointer">Embedded &amp; RF</button>
         </div>
       </div>
 
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Flagship Project: OmniNote (2 columns on desktop!) -->
+        <!-- Flagship Project: OmniNote -->
         <article data-category="web" class="project-card flagship-card rounded-2xl p-6 sm:p-7 md:col-span-2 flex flex-col justify-between gap-5">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div class="flex items-center gap-2">
-                <span class="font-mono text-xs text-indigo-200 px-2.5 py-0.5 rounded-full bg-indigo-500/25 border border-indigo-400/40">
+                <span class="font-mono text-xs text-indigo-200 px-2.5 py-0.5 rounded-full bg-indigo-500/25 border border-indigo-400/40" data-i18n="omniBadge">
                   ★ Flagship Live PWA
                 </span>
-                <span class="font-mono text-[11px] text-emerald-300 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25">
+                <span class="font-mono text-[11px] text-emerald-300 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25" data-i18n="omniBadge2">
                   Local-First · Offline Ready
                 </span>
               </div>
@@ -399,7 +541,7 @@
                   href="https://westsemih123.github.io/omninote/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white font-semibold text-xs transition-all"
+                  class="light-solid-white inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition-all"
                 >
                   <i data-lucide="play" class="w-3.5 h-3.5"></i>
                   <span data-i18n="launchApp">Launch App</span>
@@ -416,7 +558,7 @@
               </div>
             </div>
 
-            <h3 class="font-display text-2xl font-bold text-white mb-2">
+            <h3 class="font-display text-2xl font-bold text-white mb-2" data-i18n="omniTitle">
               OmniNote — All-in-One Workspace &amp; Office Suite
             </h3>
             <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4" data-i18n="omniDesc">
@@ -436,7 +578,7 @@
               href="https://westsemih123.github.io/omninote/"
               target="_blank"
               rel="noopener noreferrer"
-              class="font-mono text-xs text-indigo-300 hover:text-white flex items-center gap-1"
+              class="font-mono text-xs text-indigo-300 hover:underline flex items-center gap-1"
             >
               westsemih123.github.io/omninote ↗
             </a>
@@ -447,7 +589,7 @@
         <article data-category="web" class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between gap-5 border-emerald-500/30">
           <div>
             <div class="flex items-center justify-between mb-4">
-              <span class="font-mono text-xs text-emerald-400 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25">Live Tool &amp; Python</span>
+              <span class="font-mono text-xs text-emerald-400 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25" data-i18n="swissBadge">Live Tool &amp; Python</span>
               <div class="flex items-center gap-2">
                 <a href="./tools/" class="p-1.5 rounded-lg bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500 hover:text-slate-950 transition-colors" title="Launch Web Toolkit">
                   <i data-lucide="play" class="w-3.5 h-3.5"></i>
@@ -464,7 +606,7 @@
           </div>
           <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between font-mono text-xs">
             <span class="text-slate-400">Python · Web Port</span>
-            <a href="./tools/" class="text-emerald-400 hover:underline flex items-center gap-1">Open Tool ↗</a>
+            <a href="./tools/" class="text-emerald-400 hover:underline flex items-center gap-1" data-i18n="openTool">Open Tool ↗</a>
           </div>
         </article>
 
@@ -477,7 +619,7 @@
                 <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
               </a>
             </div>
-            <h3 class="font-display text-xl font-bold text-white mb-2">Microcontroller Firmware &amp; Logic</h3>
+            <h3 class="font-display text-xl font-bold text-white mb-2" data-i18n="mcuTitle">Microcontroller Firmware &amp; Logic</h3>
             <p class="text-slate-400 text-sm leading-relaxed" data-i18n="mcuDesc">
               Low-level register manipulation, deterministic bitwise state machines, and hardware peripheral interfacing designed for embedded microcontroller architectures.
             </p>
@@ -496,7 +638,7 @@
                 <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
               </a>
             </div>
-            <h3 class="font-display text-xl font-bold text-white mb-2">UAV Telemetry, RF &amp; Control Systems</h3>
+            <h3 class="font-display text-xl font-bold text-white mb-2" data-i18n="uavTitle">UAV Telemetry, RF &amp; Control Systems</h3>
             <p class="text-slate-400 text-sm leading-relaxed" data-i18n="uavDesc">
               Hands-on integration of unmanned aerial vehicle flight dynamics, sensor fusion, and VHF/RF radio communication protocols backed by official UAV-1 Pilot and Marine VHF Radio Operator licensing.
             </p>
@@ -508,10 +650,67 @@
       </div>
     </section>
 
+    <!-- Live GitHub Repositories (REST API) -->
+    <section id="github" class="py-14 border-t border-slate-800/80 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="font-mono text-xs text-emerald-400 uppercase tracking-wider" data-i18n="ghEyebrow">// Live GitHub Feed</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1 flex items-center gap-3">
+            <i data-lucide="git-branch" class="w-6 h-6 text-emerald-400"></i>
+            <span data-i18n="ghTitle">Live GitHub Repositories</span>
+          </h2>
+          <p class="text-slate-400 text-sm mt-1.5" data-i18n="ghSub">
+            Automatically synced from @WestSemih123 via the GitHub REST API.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+          <div class="px-3 py-1.5 rounded-lg bg-pcb-900 border border-slate-800 text-slate-300 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="gh-repo-count" class="text-white font-semibold">—</span>
+            <span data-i18n="ghReposStat">Repos</span>
+          </div>
+          <div class="px-3 py-1.5 rounded-lg bg-pcb-900 border border-slate-800 text-slate-300 flex items-center gap-1.5">
+            <i data-lucide="star" class="w-3.5 h-3.5 text-amber-400"></i>
+            <span id="gh-star-count" class="text-white font-semibold">—</span>
+            <span data-i18n="ghStarsStat">Stars</span>
+          </div>
+          <a
+            href="https://github.com/WestSemih123?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 transition-all"
+            data-i18n="ghViewProfile"
+          >
+            View All on GitHub ↗
+          </a>
+        </div>
+      </div>
+
+      <div id="github-repos-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated dynamically by GitHub API script -->
+        <div class="glass-card rounded-2xl p-5 animate-pulse">
+          <div class="h-4 w-2/3 bg-slate-800 rounded mb-3"></div>
+          <div class="h-3 w-full bg-slate-800/80 rounded mb-2"></div>
+          <div class="h-3 w-4/5 bg-slate-800/80 rounded"></div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 animate-pulse">
+          <div class="h-4 w-2/3 bg-slate-800 rounded mb-3"></div>
+          <div class="h-3 w-full bg-slate-800/80 rounded mb-2"></div>
+          <div class="h-3 w-4/5 bg-slate-800/80 rounded"></div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 animate-pulse">
+          <div class="h-4 w-2/3 bg-slate-800 rounded mb-3"></div>
+          <div class="h-3 w-full bg-slate-800/80 rounded mb-2"></div>
+          <div class="h-3 w-4/5 bg-slate-800/80 rounded"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- Technical Arsenal -->
     <section id="skills" class="py-14 border-t border-slate-800/80 reveal">
       <div class="mb-8">
-        <span class="font-mono text-xs text-emerald-400 uppercase tracking-wider">// Capabilities</span>
+        <span class="font-mono text-xs text-emerald-400 uppercase tracking-wider" data-i18n="skillsEyebrow">// Capabilities</span>
         <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1 flex items-center gap-3">
           <i data-lucide="cpu" class="w-6 h-6 text-emerald-400"></i>
           <span data-i18n="skillsTitle">Technical Arsenal &amp; Focus Areas</span>
@@ -523,8 +722,8 @@
           <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center mb-4">
             <i data-lucide="microchip" class="w-5 h-5 text-emerald-400"></i>
           </div>
-          <h3 class="font-display text-lg font-bold text-white mb-2">Embedded &amp; Hardware</h3>
-          <p class="text-slate-400 text-sm leading-relaxed mb-4">
+          <h3 class="font-display text-lg font-bold text-white mb-2" data-i18n="skill1Title">Embedded &amp; Hardware</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-4" data-i18n="skill1Desc">
             Practical hardware prototyping, microcontroller architectures, and digital logic circuit design.
           </p>
           <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
@@ -538,8 +737,8 @@
           <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/25 flex items-center justify-center mb-4">
             <i data-lucide="terminal" class="w-5 h-5 text-cyan-400"></i>
           </div>
-          <h3 class="font-display text-lg font-bold text-white mb-2">Firmware &amp; Simulation</h3>
-          <p class="text-slate-400 text-sm leading-relaxed mb-4">
+          <h3 class="font-display text-lg font-bold text-white mb-2" data-i18n="skill2Title">Firmware &amp; Simulation</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-4" data-i18n="skill2Desc">
             Low-level firmware development, engineering automation scripts, and numerical simulation.
           </p>
           <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
@@ -554,8 +753,8 @@
           <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-center mb-4">
             <i data-lucide="code-2" class="w-5 h-5 text-indigo-400"></i>
           </div>
-          <h3 class="font-display text-lg font-bold text-white mb-2">Software &amp; Web Apps</h3>
-          <p class="text-slate-400 text-sm leading-relaxed mb-4">
+          <h3 class="font-display text-lg font-bold text-white mb-2" data-i18n="skill3Title">Software &amp; Web Apps</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-4" data-i18n="skill3Desc">
             Local-first web applications, interactive browser tools, binary/XML parsers, and PWAs.
           </p>
           <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
@@ -570,8 +769,8 @@
           <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center mb-4">
             <i data-lucide="radio" class="w-5 h-5 text-amber-400"></i>
           </div>
-          <h3 class="font-display text-lg font-bold text-white mb-2">UAV &amp; Radio Ops</h3>
-          <p class="text-slate-400 text-sm leading-relaxed mb-4">
+          <h3 class="font-display text-lg font-bold text-white mb-2" data-i18n="skill4Title">UAV &amp; Radio Ops</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-4" data-i18n="skill4Desc">
             Licensed drone piloting, marine VHF communication protocols, and maritime navigation.
           </p>
           <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
@@ -586,7 +785,7 @@
     <!-- Certifications & Licenses -->
     <section id="certifications" class="py-14 border-t border-slate-800/80 reveal">
       <div class="mb-8">
-        <span class="font-mono text-xs text-emerald-400 uppercase tracking-wider">// Verified Credentials</span>
+        <span class="font-mono text-xs text-emerald-400 uppercase tracking-wider" data-i18n="certsEyebrow">// Verified Credentials</span>
         <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1 flex items-center gap-3">
           <i data-lucide="award" class="w-6 h-6 text-emerald-400"></i>
           <span data-i18n="certsTitle">Certifications &amp; Licenses</span>
@@ -599,8 +798,8 @@
             <i data-lucide="plane" class="w-5 h-5"></i>
           </div>
           <div>
-            <h3 class="font-semibold text-white text-sm">UAV-1 Pilot License (Sport / Amateur)</h3>
-            <p class="text-xs text-slate-400 mt-1 font-mono">Unmanned Aerial Vehicle Certification</p>
+            <h3 class="font-semibold text-white text-sm" data-i18n="cert1Title">UAV-1 Pilot License (Sport / Amateur)</h3>
+            <p class="text-xs text-slate-400 mt-1 font-mono" data-i18n="cert1Sub">Unmanned Aerial Vehicle Certification</p>
           </div>
         </div>
 
@@ -609,8 +808,8 @@
             <i data-lucide="radio-tower" class="w-5 h-5"></i>
           </div>
           <div>
-            <h3 class="font-semibold text-white text-sm">Short Range Certificate (SRC / KMT)</h3>
-            <p class="text-xs text-slate-400 mt-1 font-mono">Marine VHF Radio Operator</p>
+            <h3 class="font-semibold text-white text-sm" data-i18n="cert2Title">Short Range Certificate (SRC / KMT)</h3>
+            <p class="text-xs text-slate-400 mt-1 font-mono" data-i18n="cert2Sub">Marine VHF Radio Operator</p>
           </div>
         </div>
 
@@ -619,8 +818,8 @@
             <i data-lucide="compass" class="w-5 h-5"></i>
           </div>
           <div>
-            <h3 class="font-semibold text-white text-sm">Amateur Seaman Certificate (ADB)</h3>
-            <p class="text-xs text-slate-400 mt-1 font-mono">Maritime License (Up to 24m)</p>
+            <h3 class="font-semibold text-white text-sm" data-i18n="cert3Title">Amateur Seaman Certificate (ADB)</h3>
+            <p class="text-xs text-slate-400 mt-1 font-mono" data-i18n="cert3Sub">Maritime License (Up to 24m)</p>
           </div>
         </div>
 
@@ -629,8 +828,8 @@
             <i data-lucide="activity" class="w-5 h-5"></i>
           </div>
           <div>
-            <h3 class="font-semibold text-white text-sm">MATLAB Onramp</h3>
-            <p class="text-xs text-slate-400 mt-1 font-mono">MathWorks Simulation &amp; Computing</p>
+            <h3 class="font-semibold text-white text-sm" data-i18n="cert4Title">MATLAB Onramp</h3>
+            <p class="text-xs text-slate-400 mt-1 font-mono" data-i18n="cert4Sub">MathWorks Simulation &amp; Computing</p>
           </div>
         </div>
 
@@ -639,8 +838,8 @@
             <i data-lucide="code-2" class="w-5 h-5"></i>
           </div>
           <div>
-            <h3 class="font-semibold text-white text-sm">Python Programming</h3>
-            <p class="text-xs text-slate-400 mt-1 font-mono">Software Development Certification</p>
+            <h3 class="font-semibold text-white text-sm" data-i18n="cert5Title">Python Programming</h3>
+            <p class="text-xs text-slate-400 mt-1 font-mono" data-i18n="cert5Sub">Software Development Certification</p>
           </div>
         </div>
       </div>
@@ -650,7 +849,7 @@
     <section id="education" class="py-14 border-t border-slate-800/80 grid md:grid-cols-12 gap-8 reveal">
       <div class="md:col-span-7 space-y-6">
         <div>
-          <span class="font-mono text-xs text-emerald-400 uppercase tracking-wider">// Academic Background</span>
+          <span class="font-mono text-xs text-emerald-400 uppercase tracking-wider" data-i18n="eduEyebrow">// Academic Background</span>
           <h2 class="font-display text-2xl font-bold text-white mt-1 flex items-center gap-3">
             <i data-lucide="graduation-cap" class="w-6 h-6 text-emerald-400"></i>
             <span data-i18n="eduTitle">Education</span>
@@ -659,15 +858,15 @@
 
         <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-            <h3 class="font-display text-lg font-bold text-white">Izmir University of Economics</h3>
-            <span class="font-mono text-xs text-emerald-300 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 w-fit">
+            <h3 class="font-display text-lg font-bold text-white" data-i18n="eduSchool">Izmir University of Economics</h3>
+            <span class="font-mono text-xs text-emerald-300 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 w-fit" data-i18n="eduDates">
               Sep 2025 – Jun 2029
             </span>
           </div>
-          <p class="text-slate-200 font-medium text-sm mb-3">
+          <p class="text-slate-200 font-medium text-sm mb-3" data-i18n="eduDegree">
             Bachelor of Engineering — Electrical and Electronics Engineering
           </p>
-          <p class="text-slate-400 text-sm leading-relaxed">
+          <p class="text-slate-400 text-sm leading-relaxed" data-i18n="eduDesc">
             Focusing on embedded systems, microcontroller architectures, digital logic design, signal processing, and practical hardware/firmware engineering.
           </p>
         </div>
@@ -675,7 +874,7 @@
 
       <div class="md:col-span-5 space-y-6">
         <div>
-          <span class="font-mono text-xs text-emerald-400 uppercase tracking-wider">// Communication</span>
+          <span class="font-mono text-xs text-emerald-400 uppercase tracking-wider" data-i18n="langEyebrow">// Communication</span>
           <h2 class="font-display text-2xl font-bold text-white mt-1 flex items-center gap-3">
             <i data-lucide="languages" class="w-6 h-6 text-emerald-400"></i>
             <span data-i18n="langTitle">Languages</span>
@@ -685,8 +884,8 @@
         <div class="glass-card rounded-2xl p-6 space-y-4">
           <div>
             <div class="flex justify-between text-sm mb-1.5">
-              <span class="font-medium text-white">Turkish</span>
-              <span class="font-mono text-xs text-emerald-400">Native / Bilingual</span>
+              <span class="font-medium text-white" data-i18n="langTr">Turkish</span>
+              <span class="font-mono text-xs text-emerald-400" data-i18n="langTrLvl">Native / Bilingual</span>
             </div>
             <div class="w-full h-2 bg-pcb-800 rounded-full overflow-hidden">
               <div class="bg-gradient-to-r from-emerald-500 to-teal-400 h-full w-full rounded-full"></div>
@@ -695,8 +894,8 @@
 
           <div>
             <div class="flex justify-between text-sm mb-1.5">
-              <span class="font-medium text-white">English</span>
-              <span class="font-mono text-xs text-cyan-400">Professional Working</span>
+              <span class="font-medium text-white" data-i18n="langEn">English</span>
+              <span class="font-mono text-xs text-cyan-400" data-i18n="langEnLvl">Professional Working</span>
             </div>
             <div class="w-full h-2 bg-pcb-800 rounded-full overflow-hidden">
               <div class="bg-gradient-to-r from-cyan-500 to-sky-400 h-full w-4/5 rounded-full"></div>
@@ -705,8 +904,8 @@
 
           <div>
             <div class="flex justify-between text-sm mb-1.5">
-              <span class="font-medium text-white">German</span>
-              <span class="font-mono text-xs text-amber-400">Elementary</span>
+              <span class="font-medium text-white" data-i18n="langDe">German</span>
+              <span class="font-mono text-xs text-amber-400" data-i18n="langDeLvl">Elementary</span>
             </div>
             <div class="w-full h-2 bg-pcb-800 rounded-full overflow-hidden">
               <div class="bg-gradient-to-r from-amber-500 to-yellow-400 h-full w-2/5 rounded-full"></div>
@@ -718,9 +917,9 @@
 
     <!-- Contact Section -->
     <section id="contact" class="py-14 border-t border-slate-800/80 reveal">
-      <div class="p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-pcb-900 via-pcb-900 to-emerald-950/35 border border-slate-800 shadow-2xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+      <div class="contact-banner p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-pcb-900 via-pcb-900 to-emerald-950/35 border border-slate-800 shadow-2xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
         <div class="space-y-2 max-w-xl">
-          <span class="font-mono text-xs text-emerald-400 uppercase tracking-wider">// Initialize Connection</span>
+          <span class="font-mono text-xs text-emerald-400 uppercase tracking-wider" data-i18n="contactEyebrow">// Initialize Connection</span>
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-white" data-i18n="contactHeading">
             Let's build something together.
           </h2>
@@ -763,7 +962,7 @@
   <!-- Footer -->
   <footer class="border-t border-slate-800/80 py-8 font-mono text-xs text-slate-500">
     <div class="max-w-6xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p>© 2026 Semih Kepenekli · Personal &amp; Non-Commercial Portfolio</p>
+      <p data-i18n="footerCopy">© 2026 Semih Kepenekli · Personal &amp; Non-Commercial Portfolio</p>
       <div class="flex items-center gap-4 text-slate-400">
         <a href="https://westsemih123.github.io/omninote/" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-300 transition-colors">OmniNote</a>
         <span>·</span>
@@ -792,7 +991,31 @@
     setInterval(updateClock, 1000);
     updateClock();
 
-    // 2. Mobile Menu Toggle
+    // 2. Light / Dark Theme Toggle
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const sunIcon = document.getElementById('theme-icon-sun');
+    const moonIcon = document.getElementById('theme-icon-moon');
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('portfolio_theme', theme);
+      if (sunIcon && moonIcon) {
+        if (theme === 'light') {
+          sunIcon.classList.add('hidden');
+          moonIcon.classList.remove('hidden');
+        } else {
+          sunIcon.classList.remove('hidden');
+          moonIcon.classList.add('hidden');
+        }
+      }
+    }
+    applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
+    themeToggleBtn?.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    // 3. Mobile Menu Toggle
     const mobileBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     mobileBtn?.addEventListener('click', () => mobileMenu?.classList.toggle('hidden'));
@@ -800,7 +1023,7 @@
       link.addEventListener('click', () => mobileMenu?.classList.add('hidden'));
     });
 
-    // 3. Scroll Reveal Animations
+    // 4. Scroll Reveal Animations
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -814,7 +1037,7 @@
     );
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-    // 4. Project Category Filter
+    // 5. Project Category Filter
     document.querySelectorAll('.proj-filter').forEach((btn) => {
       btn.addEventListener('click', () => {
         const filter = btn.getAttribute('data-filter');
@@ -832,108 +1055,499 @@
       });
     });
 
-    // 5. Copy Email Button
-    document.getElementById('copy-email-btn')?.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText('semihkepenekli157@gmail.com');
-        const lbl = document.getElementById('copy-email-label');
-        if (lbl) {
-          lbl.textContent = currentLang === 'tr' ? 'Kopyalandı!' : 'Copied!';
-          setTimeout(() => {
-            lbl.textContent = currentLang === 'tr' ? 'Kopyala' : 'Copy';
-          }, 1800);
-        }
-      } catch {}
-    });
-
-    // 6. Bilingual EN / TR Toggle
+    // 6. 100% Trilingual EN / TR / DE i18n
     const i18n = {
       en: {
+        locale: 'en-US',
         navAbout: 'About',
         navProjects: 'Projects',
+        navGithub: 'GitHub',
         navSkills: 'Skills',
         navCerts: 'Licenses',
         navEdu: 'Education',
         navContact: 'Contact',
         heroBadge: 'İzmir, Türkiye // Open to Engineering Projects & Internships',
         heroRole: 'Electrical & Electronics Engineering Student @ IUE · Hardware, Firmware & Web Tools',
-        heroBio: 'Electrical and Electronics Engineering student at <strong class="text-white font-semibold">Izmir University of Economics</strong> passionate about bridging <strong class="text-white font-semibold">embedded systems, microcontroller architectures</strong>, and <strong class="text-white font-semibold">modern software engineering</strong>. Building practical firmware, RF/UAV systems, and local-first engineering web apps using <span class="text-emerald-300 font-mono">C</span>, <span class="text-emerald-300 font-mono">Python</span>, <span class="text-cyan-300 font-mono">TypeScript</span>, and <span class="text-amber-300 font-mono">MATLAB</span>.',
+        heroBio: 'Electrical and Electronics Engineering student at <strong class="text-white font-semibold">Izmir University of Economics</strong> passionate about bridging <strong class="text-white font-semibold">embedded systems, microcontroller architectures</strong>, and <strong class="text-white font-semibold">modern software engineering</strong>. Building practical firmware, RF/UAV systems, and local-first engineering web apps using <span class="font-mono text-emerald-300">C</span>, <span class="font-mono text-emerald-300">Python</span>, <span class="font-mono text-cyan-300">TypeScript</span>, and <span class="font-mono text-amber-300">MATLAB</span>.',
         ctaProjects: 'Explore Projects',
-        statAppsLabel: 'Live Web Apps',
+        statReposLabel: 'Public GitHub Repos',
         statCertsLabel: 'Licenses & Certs',
         statDegreeLabel: 'Engineering Track',
+        statDegreeSub: 'Izmir Univ. of Economics',
         statLangLabel: 'Languages',
+        projectsEyebrow: '// Featured Work',
         projectsTitle: 'Projects & Engineering Tools',
+        filterAll: 'All',
+        filterWeb: 'Web Apps',
+        filterEmbedded: 'Embedded & RF',
+        omniBadge: '★ Flagship Live PWA',
+        omniBadge2: 'Local-First · Offline Ready',
         launchApp: 'Launch App',
+        omniTitle: 'OmniNote — All-in-One Workspace & Office Suite',
         omniDesc: 'A browser-native, zero-server productivity studio combining hybrid Markdown/block note-taking, a full Office Suite (<code class="text-indigo-300">.doc/.docx/.odt/.rtf</code>, <code class="text-emerald-300">.xls/.xlsx/.ods</code> with 40+ formulas, <code class="text-amber-300">.ppt/.pptx/.odp</code> visual slide designer, PDF Studio + offline OCR), pressure-sensitive drawing canvas, knowledge graph, AES-256-GCM encrypted backups, and 32 customizable keyboard shortcuts.',
+        swissBadge: 'Live Tool & Python',
         swissDesc: 'Multipurpose electrical engineering toolkit featuring resistor color-code solvers, PCB trace width calculators, Op-Amp gain analyzers, and digital logic gate simulators.',
+        openTool: 'Open Tool ↗',
+        mcuTitle: 'Microcontroller Firmware & Logic',
         mcuDesc: 'Low-level register manipulation, deterministic bitwise state machines, and hardware peripheral interfacing designed for embedded microcontroller architectures.',
+        uavTitle: 'UAV Telemetry, RF & Control Systems',
         uavDesc: 'Hands-on integration of unmanned aerial vehicle flight dynamics, sensor fusion, and VHF/RF radio communication protocols backed by official UAV-1 Pilot and Marine VHF Radio Operator licensing.',
+        ghEyebrow: '// Live GitHub Feed',
+        ghTitle: 'Live GitHub Repositories',
+        ghSub: 'Automatically synced from @WestSemih123 via the GitHub REST API.',
+        ghReposStat: 'Repos',
+        ghStarsStat: 'Stars',
+        ghViewProfile: 'View All on GitHub ↗',
+        ghUpdated: 'Updated',
+        ghEmptyDesc: 'Open-source repository on GitHub.',
+        ghLive: 'Live ↗',
+        skillsEyebrow: '// Capabilities',
         skillsTitle: 'Technical Arsenal & Focus Areas',
+        skill1Title: 'Embedded & Hardware',
+        skill1Desc: 'Practical hardware prototyping, microcontroller architectures, and digital logic circuit design.',
+        skill2Title: 'Firmware & Simulation',
+        skill2Desc: 'Low-level firmware development, engineering automation scripts, and numerical simulation.',
+        skill3Title: 'Software & Web Apps',
+        skill3Desc: 'Local-first web applications, interactive browser tools, binary/XML parsers, and PWAs.',
+        skill4Title: 'UAV & Radio Ops',
+        skill4Desc: 'Licensed drone piloting, marine VHF communication protocols, and maritime navigation.',
+        certsEyebrow: '// Verified Credentials',
         certsTitle: 'Certifications & Licenses',
+        cert1Title: 'UAV-1 Pilot License (Sport / Amateur)',
+        cert1Sub: 'Unmanned Aerial Vehicle Certification',
+        cert2Title: 'Short Range Certificate (SRC / KMT)',
+        cert2Sub: 'Marine VHF Radio Operator',
+        cert3Title: 'Amateur Seaman Certificate (ADB)',
+        cert3Sub: 'Maritime License (Up to 24m)',
+        cert4Title: 'MATLAB Onramp',
+        cert4Sub: 'MathWorks Simulation & Computing',
+        cert5Title: 'Python Programming',
+        cert5Sub: 'Software Development Certification',
+        eduEyebrow: '// Academic Background',
         eduTitle: 'Education',
+        eduSchool: 'Izmir University of Economics',
+        eduDates: 'Sep 2025 – Jun 2029',
+        eduDegree: 'Bachelor of Engineering — Electrical and Electronics Engineering',
+        eduDesc: 'Focusing on embedded systems, microcontroller architectures, digital logic design, signal processing, and practical hardware/firmware engineering.',
+        langEyebrow: '// Communication',
         langTitle: 'Languages',
+        langTr: 'Turkish',
+        langTrLvl: 'Native / Bilingual',
+        langEn: 'English',
+        langEnLvl: 'Professional Working',
+        langDe: 'German',
+        langDeLvl: 'Elementary',
+        contactEyebrow: '// Initialize Connection',
         contactHeading: "Let's build something together.",
         contactSub: 'Open to connecting with fellow engineers, researchers, and developers for embedded systems, hardware, firmware, and software collaborations.',
         copyBtn: 'Copy',
+        copiedBtn: 'Copied!',
+        footerCopy: '© 2026 Semih Kepenekli · Personal & Non-Commercial Portfolio',
       },
       tr: {
+        locale: 'tr-TR',
         navAbout: 'Hakkımda',
         navProjects: 'Projeler',
+        navGithub: 'GitHub',
         navSkills: 'Yetenekler',
         navCerts: 'Sertifikalar',
         navEdu: 'Eğitim',
         navContact: 'İletişim',
         heroBadge: 'İzmir, Türkiye // Mühendislik Projeleri ve Stajlara Açık',
         heroRole: 'Elektrik-Elektronik Mühendisliği Öğrencisi @ İEÜ · Donanım, Gömülü & Web Araçları',
-        heroBio: '<strong class="text-white font-semibold">İzmir Ekonomi Üniversitesi</strong> Elektrik-Elektronik Mühendisliği öğrencisiyim. <strong class="text-white font-semibold">Gömülü sistemler, mikrodenetleyici mimarileri</strong> ve <strong class="text-white font-semibold">modern yazılım mühendisliğini</strong> birleştirmeye odaklanıyor; <span class="text-emerald-300 font-mono">C</span>, <span class="text-emerald-300 font-mono">Python</span>, <span class="text-cyan-300 font-mono">TypeScript</span> ve <span class="text-amber-300 font-mono">MATLAB</span> ile firmware, RF/İHA sistemleri ve yerel-öncelikli mühendislik web uygulamaları geliştiriyorum.',
+        heroBio: '<strong class="text-white font-semibold">İzmir Ekonomi Üniversitesi</strong> Elektrik-Elektronik Mühendisliği öğrencisiyim. <strong class="text-white font-semibold">Gömülü sistemler, mikrodenetleyici mimarileri</strong> ve <strong class="text-white font-semibold">modern yazılım mühendisliğini</strong> birleştirmeye odaklanıyor; <span class="font-mono text-emerald-300">C</span>, <span class="font-mono text-emerald-300">Python</span>, <span class="font-mono text-cyan-300">TypeScript</span> ve <span class="font-mono text-amber-300">MATLAB</span> ile firmware, RF/İHA sistemleri ve yerel-öncelikli mühendislik web uygulamaları geliştiriyorum.',
         ctaProjects: 'Projeleri İncele',
-        statAppsLabel: 'Canlı Web Uygulaması',
+        statReposLabel: 'Açık GitHub Reposu',
         statCertsLabel: 'Lisans & Sertifika',
         statDegreeLabel: 'Mühendislik Bölümü',
-        statLangLabel: 'Yabancı Dil',
+        statDegreeSub: 'İzmir Ekonomi Üniv.',
+        statLangLabel: 'Diller',
+        projectsEyebrow: '// Öne Çıkan Çalışmalar',
         projectsTitle: 'Projeler & Mühendislik Araçları',
+        filterAll: 'Tümü',
+        filterWeb: 'Web Uygulamaları',
+        filterEmbedded: 'Gömülü & RF',
+        omniBadge: '★ Öne Çıkan Canlı PWA',
+        omniBadge2: 'Yerel-Öncelikli · Çevrimdışı',
         launchApp: 'Uygulamayı Aç',
+        omniTitle: 'OmniNote — Hepsi Bir Arada Çalışma Alanı & Ofis Paketi',
         omniDesc: 'Tarayıcıda sunucusuz çalışan, hibrit Markdown/blok not alma, tam kapsamlı Ofis Paketi (<code class="text-indigo-300">.doc/.docx/.odt/.rtf</code>, 40+ formüllü <code class="text-emerald-300">.xls/.xlsx/.ods</code>, görsel <code class="text-amber-300">.ppt/.pptx/.odp</code> sunum editörü, PDF Studio + çevrimdışı OCR), basınç duyarlı çizim tuvali, bilgi grafiği, AES-256-GCM şifreli yedekleme ve 32 özelleştirilebilir kısayol sunan üretkenlik stüdyosu.',
+        swissBadge: 'Canlı Araç & Python',
         swissDesc: 'Direnç renk kodu çözücü, PCB yol genişliği hesaplayıcı, Op-Amp kazanç analizörü ve dijital mantık kapısı simülatörü içeren çok amaçlı elektrik-elektronik mühendisliği araç seti.',
+        openTool: 'Aracı Aç ↗',
+        mcuTitle: 'Mikrodenetleyici Firmware & Mantık',
         mcuDesc: 'Gömülü mikrodenetleyici mimarileri için düşük seviye register kontrolü, deterministik bit düzeyinde durum makineleri ve donanım çevre birimi arayüzleri.',
+        uavTitle: 'İHA Telemetri, RF & Kontrol Sistemleri',
         uavDesc: 'Resmi İHA-1 Pilotluğu ve Kısa Mesafe Telsiz (SRC/KMT) lisanslarıyla desteklenen insansız hava aracı uçuş dinamiği, sensör füzyonu ve VHF/RF haberleşme sistemleri.',
+        ghEyebrow: '// Canlı GitHub Akışı',
+        ghTitle: 'Canlı GitHub Repoları',
+        ghSub: 'GitHub REST API üzerinden @WestSemih123 hesabından otomatik senkronize edilir.',
+        ghReposStat: 'Repo',
+        ghStarsStat: 'Yıldız',
+        ghViewProfile: 'GitHub’da Tümünü Gör ↗',
+        ghUpdated: 'Güncellendi',
+        ghEmptyDesc: 'GitHub üzerindeki açık kaynaklı proje.',
+        ghLive: 'Canlı ↗',
+        skillsEyebrow: '// Yetkinlikler',
         skillsTitle: 'Teknik Yetkinlikler & Odak Alanları',
+        skill1Title: 'Gömülü & Donanım',
+        skill1Desc: 'Pratik donanım prototipleme, mikrodenetleyici mimarileri ve dijital mantık devre tasarımı.',
+        skill2Title: 'Firmware & Simülasyon',
+        skill2Desc: 'Düşük seviye gömülü yazılım geliştirme, mühendislik otomasyon betikleri ve sayısal simülasyon.',
+        skill3Title: 'Yazılım & Web Uygulamaları',
+        skill3Desc: 'Yerel-öncelikli web uygulamaları, interaktif tarayıcı araçları, binary/XML ayrıştırıcılar ve PWA’lar.',
+        skill4Title: 'İHA & Telsiz Operasyonları',
+        skill4Desc: 'Lisanslı İHA pilotluğu, deniz VHF haberleşme protokolleri ve denizcilik navigasyonu.',
+        certsEyebrow: '// Doğrulanmış Belgeler',
         certsTitle: 'Sertifikalar & Lisanslar',
+        cert1Title: 'İHA-1 Pilot Lisansı (Sportif / Amatör)',
+        cert1Sub: 'İnsansız Hava Aracı Pilot Sertifikası',
+        cert2Title: 'Kısa Mesafe Telsiz Belgesi (SRC / KMT)',
+        cert2Sub: 'Deniz VHF Telsiz Operatörü',
+        cert3Title: 'Amatör Denizci Belgesi (ADB)',
+        cert3Sub: 'Denizcilik Lisansı (24 metreye kadar)',
+        cert4Title: 'MATLAB Onramp',
+        cert4Sub: 'MathWorks Simülasyon & Hesaplama',
+        cert5Title: 'Python Programlama',
+        cert5Sub: 'Yazılım Geliştirme Sertifikası',
+        eduEyebrow: '// Akademik Geçmiş',
         eduTitle: 'Eğitim',
+        eduSchool: 'İzmir Ekonomi Üniversitesi',
+        eduDates: 'Eyl 2025 – Haz 2029',
+        eduDegree: 'Mühendislik Lisansı — Elektrik-Elektronik Mühendisliği',
+        eduDesc: 'Gömülü sistemler, mikrodenetleyici mimarileri, dijital mantık tasarımı, sinyal işleme ve pratik donanım/firmware mühendisliğine odaklanıyor.',
+        langEyebrow: '// İletişim',
         langTitle: 'Diller',
+        langTr: 'Türkçe',
+        langTrLvl: 'Ana Dil',
+        langEn: 'İngilizce',
+        langEnLvl: 'Profesyonel Çalışma Düzeyi',
+        langDe: 'Almanca',
+        langDeLvl: 'Başlangıç Düzeyi',
+        contactEyebrow: '// Bağlantı Kur',
         contactHeading: 'Birlikte harika projeler üretelim.',
         contactSub: 'Gömülü sistemler, donanım, yazılım ve mühendislik projeleri için mühendisler, araştırmacılar ve geliştiricilerle iletişime açığım.',
         copyBtn: 'Kopyala',
+        copiedBtn: 'Kopyalandı!',
+        footerCopy: '© 2026 Semih Kepenekli · Kişisel & Ticari Olmayan Portföy',
+      },
+      de: {
+        locale: 'de-DE',
+        navAbout: 'Über mich',
+        navProjects: 'Projekte',
+        navGithub: 'GitHub',
+        navSkills: 'Fähigkeiten',
+        navCerts: 'Lizenzen',
+        navEdu: 'Ausbildung',
+        navContact: 'Kontakt',
+        heroBadge: 'İzmir, Türkei // Offen für Ingenieurprojekte & Praktika',
+        heroRole: 'Student der Elektrotechnik & Elektronik @ IUE · Hardware, Firmware & Web-Tools',
+        heroBio: 'Student der Elektrotechnik und Elektronik an der <strong class="text-white font-semibold">Wirtschaftsuniversität İzmir</strong> mit Leidenschaft für die Verbindung von <strong class="text-white font-semibold">Embedded Systems, Mikrocontroller-Architekturen</strong> und <strong class="text-white font-semibold">moderner Softwareentwicklung</strong>. Entwicklung von Firmware, RF/UAV-Systemen und Local-First-Web-Apps mit <span class="font-mono text-emerald-300">C</span>, <span class="font-mono text-emerald-300">Python</span>, <span class="font-mono text-cyan-300">TypeScript</span> und <span class="font-mono text-amber-300">MATLAB</span>.',
+        ctaProjects: 'Projekte ansehen',
+        statReposLabel: 'Öffentliche GitHub-Repos',
+        statCertsLabel: 'Lizenzen & Zertifikate',
+        statDegreeLabel: 'Studienrichtung',
+        statDegreeSub: 'Wirtschaftsuniv. İzmir',
+        statLangLabel: 'Sprachen',
+        projectsEyebrow: '// Ausgewählte Arbeiten',
+        projectsTitle: 'Projekte & Engineering-Tools',
+        filterAll: 'Alle',
+        filterWeb: 'Web-Apps',
+        filterEmbedded: 'Embedded & RF',
+        omniBadge: '★ Flaggschiff Live-PWA',
+        omniBadge2: 'Local-First · Offline-fähig',
+        launchApp: 'App starten',
+        omniTitle: 'OmniNote — All-in-One Workspace & Office-Suite',
+        omniDesc: 'Ein serverloses Browser-Produktivitätsstudio mit hybridem Markdown-/Block-Editor, kompletter Office-Suite (<code class="text-indigo-300">.doc/.docx/.odt/.rtf</code>, <code class="text-emerald-300">.xls/.xlsx/.ods</code> mit 40+ Formeln, <code class="text-amber-300">.ppt/.pptx/.odp</code> Foliendesigner, PDF-Studio + Offline-OCR), druckempfindlicher Zeichenfläche, Wissensgraph, AES-256-GCM-Backups und 32 anpassbaren Tastenkürzeln.',
+        swissBadge: 'Live-Tool & Python',
+        swissDesc: 'Vielseitiges Elektrotechnik-Toolkit mit Widerstandsfarbcode-Rechner, PCB-Leiterbahnbreiten-Rechner, Op-Amp-Verstärkungsanalysator und Logikgatter-Simulator.',
+        openTool: 'Tool öffnen ↗',
+        mcuTitle: 'Mikrocontroller-Firmware & Logik',
+        mcuDesc: 'Hardwarenahe Registerprogrammierung, deterministische bitweise Zustandsautomaten und Peripherie-Schnittstellen für Embedded-Mikrocontroller.',
+        uavTitle: 'UAV-Telemetrie, RF & Steuerungssysteme',
+        uavDesc: 'Praxisnahe Integration von Drohnen-Flugdynamik, Sensorfusion und VHF/RF-Funkprotokollen, gestützt auf offizielle UAV-1-Piloten- und Seefunk-Lizenzen.',
+        ghEyebrow: '// Live GitHub-Feed',
+        ghTitle: 'Live GitHub-Repositories',
+        ghSub: 'Automatisch über die GitHub REST API von @WestSemih123 synchronisiert.',
+        ghReposStat: 'Repos',
+        ghStarsStat: 'Sterne',
+        ghViewProfile: 'Alle auf GitHub ansehen ↗',
+        ghUpdated: 'Aktualisiert',
+        ghEmptyDesc: 'Open-Source-Repository auf GitHub.',
+        ghLive: 'Live ↗',
+        skillsEyebrow: '// Kompetenzen',
+        skillsTitle: 'Technisches Arsenal & Schwerpunkte',
+        skill1Title: 'Embedded & Hardware',
+        skill1Desc: 'Praktisches Hardware-Prototyping, Mikrocontroller-Architekturen und digitale Schaltungstechnik.',
+        skill2Title: 'Firmware & Simulation',
+        skill2Desc: 'Hardwarenahe Firmware-Entwicklung, Automatisierungsskripte und numerische Simulation.',
+        skill3Title: 'Software & Web-Apps',
+        skill3Desc: 'Local-First-Webanwendungen, interaktive Browser-Tools, Binary/XML-Parser und PWAs.',
+        skill4Title: 'UAV & Funkbetrieb',
+        skill4Desc: 'Lizenzierter Drohnenbetrieb, UKW-Seefunkprotokolle und maritime Navigation.',
+        certsEyebrow: '// Nachweise',
+        certsTitle: 'Zertifikate & Lizenzen',
+        cert1Title: 'UAV-1 Pilotenlizenz (Sport / Amateur)',
+        cert1Sub: 'Zertifizierung für unbemannte Luftfahrzeuge',
+        cert2Title: 'Short Range Certificate (SRC / KMT)',
+        cert2Sub: 'UKW-Seefunkzeugnis',
+        cert3Title: 'Amateur-Seemannszeugnis (ADB)',
+        cert3Sub: 'Bootsführerschein (bis 24m)',
+        cert4Title: 'MATLAB Onramp',
+        cert4Sub: 'MathWorks Simulation & Computing',
+        cert5Title: 'Python-Programmierung',
+        cert5Sub: 'Softwareentwicklungs-Zertifikat',
+        eduEyebrow: '// Akademischer Werdegang',
+        eduTitle: 'Ausbildung',
+        eduSchool: 'Wirtschaftsuniversität İzmir',
+        eduDates: 'Sep 2025 – Jun 2029',
+        eduDegree: 'Bachelor of Engineering — Elektrotechnik und Elektronik',
+        eduDesc: 'Schwerpunkte in Embedded Systems, Mikrocontroller-Architekturen, Digitaltechnik, Signalverarbeitung und praktischer Hardware-/Firmware-Entwicklung.',
+        langEyebrow: '// Kommunikation',
+        langTitle: 'Sprachen',
+        langTr: 'Türkisch',
+        langTrLvl: 'Muttersprache',
+        langEn: 'Englisch',
+        langEnLvl: 'Verhandlungssicher',
+        langDe: 'Deutsch',
+        langDeLvl: 'Grundkenntnisse',
+        contactEyebrow: '// Verbindung herstellen',
+        contactHeading: 'Lass uns gemeinsam etwas bauen.',
+        contactSub: 'Offen für den Austausch mit Ingenieuren, Forschern und Entwicklern in den Bereichen Embedded Systems, Hardware, Firmware und Software.',
+        copyBtn: 'Kopieren',
+        copiedBtn: 'Kopiert!',
+        footerCopy: '© 2026 Semih Kepenekli · Persönliches & nicht-kommerzielles Portfolio',
       },
     };
-    let currentLang = 'en';
-    const langBtn = document.getElementById('lang-toggle');
+
     const htmlKeys = new Set(['heroBio', 'omniDesc']);
-    langBtn?.addEventListener('click', () => {
-      currentLang = currentLang === 'en' ? 'tr' : 'en';
-      langBtn.textContent = currentLang === 'en' ? 'TR' : 'EN';
+    let currentLang = localStorage.getItem('portfolio_lang');
+    if (!i18n[currentLang]) currentLang = 'en';
+
+    let cachedGhRepos = null;
+
+    function applyLanguage(lang) {
+      if (!i18n[lang]) return;
+      currentLang = lang;
+      localStorage.setItem('portfolio_lang', lang);
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-lang') === lang;
+        btn.className = active
+          ? 'lang-btn px-2 py-1 rounded-md font-semibold transition-all cursor-pointer bg-emerald-500 text-slate-950'
+          : 'lang-btn px-2 py-1 rounded-md font-medium text-slate-400 hover:text-white transition-all cursor-pointer';
+      });
+
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
-        if (key && i18n[currentLang][key]) {
-          if (htmlKeys.has(key)) el.innerHTML = i18n[currentLang][key];
-          else el.textContent = i18n[currentLang][key];
+        if (key && i18n[lang][key]) {
+          if (htmlKeys.has(key)) el.innerHTML = i18n[lang][key];
+          else el.textContent = i18n[lang][key];
         }
+      });
+
+      if (cachedGhRepos) renderGitHubRepos(cachedGhRepos);
+    }
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lang = btn.getAttribute('data-lang');
+        if (lang) applyLanguage(lang);
       });
     });
 
-    // 7. Interactive Terminal Shell
+    // 7. Copy Email Button
+    document.getElementById('copy-email-btn')?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('semihkepenekli157@gmail.com');
+        const lbl = document.getElementById('copy-email-label');
+        if (lbl) {
+          lbl.textContent = i18n[currentLang].copiedBtn;
+          setTimeout(() => {
+            lbl.textContent = i18n[currentLang].copyBtn;
+          }, 1800);
+        }
+      } catch {}
+    });
+
+    // 8. Live GitHub REST API Integration (with 10-min sessionStorage cache & fallback)
+    const langColors = {
+      TypeScript: '#3178c6',
+      JavaScript: '#f1e05a',
+      Python: '#3572A5',
+      HTML: '#e34c26',
+      CSS: '#563d7c',
+      C: '#555555',
+      'C++': '#f34b7d',
+      MATLAB: '#e16737',
+      Shell: '#89e051',
+    };
+
+    const fallbackRepos = [
+      {
+        name: 'omninote',
+        html_url: 'https://github.com/WestSemih123/omninote',
+        homepage: 'https://westsemih123.github.io/omninote/',
+        description: 'Local-first hybrid note-taking & full Office Suite PWA (Word, Excel, PowerPoint, PDF Studio, Drawing, AES-256).',
+        language: 'TypeScript',
+        stargazers_count: 0,
+        forks_count: 0,
+        pushed_at: new Date().toISOString(),
+      },
+      {
+        name: 'Engineer_Swiss_Army_Knife',
+        html_url: 'https://github.com/WestSemih123/Engineer_Swiss_Army_Knife',
+        homepage: 'https://westsemih123.github.io/tools/',
+        description: 'Multipurpose electrical engineering toolkit: resistor color-code solver, PCB trace calculator, Op-Amp & logic gate tools.',
+        language: 'Python',
+        stargazers_count: 0,
+        forks_count: 0,
+        pushed_at: new Date().toISOString(),
+      },
+      {
+        name: 'WestSemih123.github.io',
+        html_url: 'https://github.com/WestSemih123/WestSemih123.github.io',
+        homepage: 'https://westsemih123.github.io/',
+        description: 'Personal Electrical & Electronics Engineering & Software portfolio with interactive terminal and live GitHub sync.',
+        language: 'HTML',
+        stargazers_count: 0,
+        forks_count: 0,
+        pushed_at: new Date().toISOString(),
+      },
+    ];
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function renderGitHubRepos(repos) {
+      const grid = document.getElementById('github-repos-grid');
+      if (!grid) return;
+
+      const t = i18n[currentLang];
+      const dateFmt = new Intl.DateTimeFormat(t.locale, { month: 'short', day: 'numeric', year: 'numeric' });
+
+      grid.innerHTML = repos
+        .slice(0, 6)
+        .map((repo) => {
+          const lang = repo.language || 'Code';
+          const color = langColors[lang] || '#10b981';
+          const desc = repo.description ? escapeHtml(repo.description) : escapeHtml(t.ghEmptyDesc);
+          const updated = repo.pushed_at ? dateFmt.format(new Date(repo.pushed_at)) : '';
+          const liveLink =
+            repo.homepage && repo.homepage.startsWith('http')
+              ? `<a href="${escapeHtml(repo.homepage)}" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 hover:bg-emerald-500/20 transition-colors">${escapeHtml(t.ghLive)}</a>`
+              : '';
+
+          return `
+            <article class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-2.5">
+                  <a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer" class="font-mono font-semibold text-sm text-white hover:text-emerald-400 transition-colors break-all">
+                    ${escapeHtml(repo.name)}
+                  </a>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    ${liveLink}
+                    <a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white transition-colors" title="GitHub">
+                      <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                  </div>
+                </div>
+                <p class="text-slate-400 text-xs leading-relaxed line-clamp-3">${desc}</p>
+              </div>
+              <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2 font-mono text-[11px] text-slate-400">
+                <div class="flex items-center gap-3">
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${color}"></span>
+                    ${escapeHtml(lang)}
+                  </span>
+                  <span class="inline-flex items-center gap-1">
+                    <i data-lucide="star" class="w-3 h-3 text-amber-400"></i>
+                    ${repo.stargazers_count ?? 0}
+                  </span>
+                  <span class="inline-flex items-center gap-1">
+                    <i data-lucide="git-fork" class="w-3 h-3 text-slate-400"></i>
+                    ${repo.forks_count ?? 0}
+                  </span>
+                </div>
+                <span class="text-[10px] text-slate-500">${escapeHtml(t.ghUpdated)} ${escapeHtml(updated)}</span>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      lucide.createIcons();
+    }
+
+    async function loadGitHubData() {
+      const cacheKey = 'gh_westsemih123_v1';
+      try {
+        const rawCache = sessionStorage.getItem(cacheKey);
+        if (rawCache) {
+          const parsed = JSON.parse(rawCache);
+          if (Date.now() - parsed.ts < 10 * 60 * 1000 && Array.isArray(parsed.repos)) {
+            applyGitHubData(parsed.user, parsed.repos);
+            return;
+          }
+        }
+      } catch {}
+
+      try {
+        const [userRes, reposRes] = await Promise.all([
+          fetch('https://api.github.com/users/WestSemih123'),
+          fetch('https://api.github.com/users/WestSemih123/repos?sort=pushed&per_page=12'),
+        ]);
+        if (!userRes.ok || !reposRes.ok) throw new Error('GitHub API limit');
+        const user = await userRes.json();
+        const repos = (await reposRes.json())
+          .filter((r) => !r.fork)
+          .sort((a, b) => (b.stargazers_count - a.stargazers_count) || (new Date(b.pushed_at) - new Date(a.pushed_at)));
+
+        try {
+          sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), user, repos }));
+        } catch {}
+
+        applyGitHubData(user, repos.length ? repos : fallbackRepos);
+      } catch {
+        applyGitHubData({ public_repos: fallbackRepos.length }, fallbackRepos);
+      }
+    }
+
+    function applyGitHubData(user, repos) {
+      cachedGhRepos = repos;
+      const totalStars = repos.reduce((acc, r) => acc + (r.stargazers_count || 0), 0);
+      const repoCount = user?.public_repos ?? repos.length;
+
+      const repoCountEl = document.getElementById('gh-repo-count');
+      const starCountEl = document.getElementById('gh-star-count');
+      const statReposEl = document.getElementById('stat-gh-repos');
+      if (repoCountEl) repoCountEl.textContent = String(repoCount);
+      if (starCountEl) starCountEl.textContent = String(totalStars);
+      if (statReposEl) statReposEl.textContent = String(repoCount);
+
+      renderGitHubRepos(repos);
+    }
+
+    // Apply initial language & fetch GitHub data
+    applyLanguage(currentLang);
+    loadGitHubData();
+
+    // 9. Interactive Terminal Shell
     const form = document.getElementById('terminal-form');
     const input = document.getElementById('terminal-input');
     const historyEl = document.getElementById('terminal-history');
 
     const commands = {
       help:
-        'Commands: <span class="text-indigo-300">omninote</span>, <span class="text-emerald-400">tools</span>, <span class="text-cyan-400">skills</span>, <span class="text-amber-400">projects</span>, <span class="text-purple-400">certs</span>, <span class="text-sky-300">neofetch</span>, <span class="text-emerald-300">contact</span>, <span class="text-rose-400">clear</span>',
+        'Commands: <span class="text-indigo-300">omninote</span>, <span class="text-emerald-400">tools</span>, <span class="text-cyan-400">github</span>, <span class="text-amber-400">skills</span>, <span class="text-purple-400">certs</span>, <span class="text-sky-300">neofetch</span>, <span class="text-emerald-300">theme</span>, <span class="text-rose-400">clear</span>',
       omninote:
         'Launching OmniNote PWA...<br><a href="https://westsemih123.github.io/omninote/" target="_blank" class="text-indigo-300 underline">&gt; Open OmniNote Workspace ↗</a>',
       tools:
         'Opening Engineer Swiss Army Knife...<br><a href="./tools/" class="text-emerald-400 underline">&gt; Launch Web Toolkit ↗</a>',
+      github:
+        'Syncing live @WestSemih123 repositories...<br><a href="#github" class="text-cyan-400 underline">&gt; Jump to Live GitHub Feed</a>',
       skills:
         'Languages: C, Python, TypeScript, MATLAB<br>Hardware: Microcontrollers, Digital Logic, Embedded Systems<br>Web: React 19, Vite PWA, IndexedDB, Tailwind CSS',
       projects:
@@ -963,9 +1577,14 @@
       const response = document.createElement('div');
       response.className = 'text-slate-400 pl-2.5 border-l border-slate-700 text-[11px] leading-relaxed';
 
-      if (commands[cmd]) {
+      if (cmd === 'theme') {
+        const next = (document.documentElement.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        response.innerHTML = `Theme switched to <span class="text-emerald-400">${next}</span> mode.`;
+      } else if (commands[cmd]) {
         response.innerHTML = commands[cmd];
         if (cmd === 'projects') window.location.hash = 'projects';
+        else if (cmd === 'github') window.location.hash = 'github';
         else if (cmd === 'tools') window.location.href = './tools/';
         else if (cmd === 'omninote') window.open('https://westsemih123.github.io/omninote/', '_blank');
       } else {
